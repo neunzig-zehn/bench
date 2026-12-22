@@ -60,6 +60,7 @@ export const runSample = async (
   let nudged = false;
   const started = performance.now();
   const maxTurns = task.maxTurns ?? 40;
+  const followUps = [...(task.followUps ?? [])];
 
   for (let turn = 0; turn < maxTurns && !finished; turn++) {
     const reply = await chat(model, { messages, tools, maxTokens: task.maxTokens ?? 32_000, session });
@@ -85,6 +86,7 @@ export const runSample = async (
       continue;
     }
     const images: Part[] = [];
+    let followUp: string | undefined;
     for (const call of reply.toolCalls) {
       toolCalls++;
       const args = parseArgs(call.function.arguments);
@@ -94,7 +96,8 @@ export const runSample = async (
         output = { error: "Invalid arguments: not a JSON object." };
       } else if (call.function.name === SUBMIT) {
         answer = args;
-        finished = true;
+        followUp ??= followUps.shift();
+        finished = followUp === undefined;
         output = { ok: true };
       } else {
         const tool = task.tools.find(({ name }) => name === call.function.name);
@@ -121,6 +124,7 @@ export const runSample = async (
     }
     if (images.length && !finished)
       messages.push({ role: "user", content: [{ type: "text", text: "Images returned by the tool calls above, in order:" }, ...images] });
+    if (followUp !== undefined) messages.push({ role: "user", content: followUp });
   }
 
   const grade = task.grade(finished ? answer : undefined, state);
@@ -130,6 +134,7 @@ export const runSample = async (
     track: task.track,
     lang: task.lang,
     task: task.id,
+    ...(task.probe ? { probe: task.probe } : {}),
     sample,
     score: scoreOf(grade),
     checks: Object.fromEntries(

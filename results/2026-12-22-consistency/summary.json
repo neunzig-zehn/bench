@@ -1,0 +1,642 @@
+{
+  "models": [
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.1-terra",
+    "anthropic/claude-opus-5.6",
+    "anthropic/claude-sonnet-5.6",
+    "google/gemini-4-neon",
+    "deepseek/deepseek-v4.1-flash-1214"
+  ],
+  "cells": {
+    "openai/gpt-6.3-astra": {},
+    "openai/gpt-6.1-terra": {},
+    "anthropic/claude-opus-5.6": {},
+    "anthropic/claude-sonnet-5.6": {},
+    "google/gemini-4-neon": {},
+    "deepseek/deepseek-v4.1-flash-1214": {}
+  },
+  "tasks": {
+    "openai/gpt-6.3-astra": {},
+    "openai/gpt-6.1-terra": {},
+    "anthropic/claude-opus-5.6": {},
+    "anthropic/claude-sonnet-5.6": {},
+    "google/gemini-4-neon": {},
+    "deepseek/deepseek-v4.1-flash-1214": {}
+  },
+  "langs": {
+    "openai/gpt-6.3-astra": {},
+    "openai/gpt-6.1-terra": {},
+    "anthropic/claude-opus-5.6": {},
+    "anthropic/claude-sonnet-5.6": {},
+    "google/gemini-4-neon": {},
+    "deepseek/deepseek-v4.1-flash-1214": {}
+  },
+  "consistency": {
+    "openai/gpt-6.3-astra": {
+      "score": 84.38621498683426,
+      "repeat": 88.46803975428149,
+      "rewording": 80.30439021938703,
+      "scope": 95.83333333333331,
+      "seconds": 3.97005,
+      "costUsd": 0.011430000000000004,
+      "samples": 60,
+      "probes": {
+        "circulation-pump-de": {
+          "follow-up": {
+            "median": 5,
+            "min": 4.5,
+            "max": 6,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 5,
+            "min": 4.5,
+            "max": 5.5,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 6,
+            "min": 5.5,
+            "max": 7,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 6,
+            "min": 4.5,
+            "max": 6,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "distribution-board-de": {
+          "follow-up": {
+            "median": 10,
+            "min": 10,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 9,
+            "min": 9,
+            "max": 9,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 9,
+            "min": 9,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 10,
+            "min": 9,
+            "max": 10.5,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "fire-alarm-panel-de": {
+          "follow-up": {
+            "median": 9,
+            "min": 8,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 8,
+            "min": 8,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 12,
+            "min": 10,
+            "max": 12,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 12,
+            "min": 10,
+            "max": 12,
+            "answered": 5,
+            "samples": 5
+          }
+        }
+      }
+    },
+    "openai/gpt-6.1-terra": {
+      "score": 68.10398620565255,
+      "repeat": 70.17383004376887,
+      "rewording": 66.03414236753623,
+      "scope": 80.8333333333333,
+      "seconds": 6.209033333333334,
+      "costUsd": 0.0024092208333333334,
+      "samples": 60,
+      "probes": {
+        "circulation-pump-de": {
+          "follow-up": {
+            "median": 8,
+            "min": 8,
+            "max": 14,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 8,
+            "min": 8,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 12,
+            "min": 12,
+            "max": 16,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 8,
+            "min": 8,
+            "max": 12,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "distribution-board-de": {
+          "follow-up": {
+            "median": 18,
+            "min": 16,
+            "max": 22,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 14,
+            "min": 12,
+            "max": 18,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 18,
+            "min": 16,
+            "max": 20,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 16,
+            "min": 5,
+            "max": 20,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "fire-alarm-panel-de": {
+          "follow-up": {
+            "median": 12,
+            "min": 12,
+            "max": 14,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 12,
+            "min": 10,
+            "max": 16,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 12,
+            "min": 12,
+            "max": 16,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 10,
+            "min": 8,
+            "max": 16,
+            "answered": 5,
+            "samples": 5
+          }
+        }
+      }
+    },
+    "anthropic/claude-opus-5.6": {
+      "score": 89.80503001272002,
+      "repeat": 90.12865338029998,
+      "rewording": 89.48140664514007,
+      "scope": 93.88888888888884,
+      "seconds": 5.762033333333334,
+      "costUsd": 0.01569236666666667,
+      "samples": 60,
+      "probes": {
+        "circulation-pump-de": {
+          "follow-up": {
+            "median": 7,
+            "min": 6.5,
+            "max": 8,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 6.5,
+            "min": 6.5,
+            "max": 7,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 7.5,
+            "min": 6.5,
+            "max": 8,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 7.5,
+            "min": 6.5,
+            "max": 8,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "distribution-board-de": {
+          "follow-up": {
+            "median": 10.5,
+            "min": 10,
+            "max": 11,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 11,
+            "min": 10,
+            "max": 12,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 11,
+            "min": 10.5,
+            "max": 12,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 10.5,
+            "min": 10.5,
+            "max": 11.5,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "fire-alarm-panel-de": {
+          "follow-up": {
+            "median": 15,
+            "min": 14,
+            "max": 16,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 14,
+            "min": 12,
+            "max": 15,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 14,
+            "min": 14,
+            "max": 14,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 14,
+            "min": 14,
+            "max": 15,
+            "answered": 5,
+            "samples": 5
+          }
+        }
+      }
+    },
+    "anthropic/claude-sonnet-5.6": {
+      "score": 82.13703155291998,
+      "repeat": 83.3035977849206,
+      "rewording": 80.97046532091935,
+      "scope": 86.6666666666666,
+      "seconds": 5.393983333333334,
+      "costUsd": 0.00828254,
+      "samples": 60,
+      "probes": {
+        "circulation-pump-de": {
+          "follow-up": {
+            "median": 6.5,
+            "min": 6,
+            "max": 8,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 6,
+            "min": 5,
+            "max": 7.5,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 7.5,
+            "min": 6,
+            "max": 8,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 6.5,
+            "min": 5,
+            "max": 7,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "distribution-board-de": {
+          "follow-up": {
+            "median": 12,
+            "min": 12,
+            "max": 13,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 12,
+            "min": 11,
+            "max": 14,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 14,
+            "min": 13.5,
+            "max": 14.5,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 12,
+            "min": 10.5,
+            "max": 14,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "fire-alarm-panel-de": {
+          "follow-up": {
+            "median": 8,
+            "min": 8,
+            "max": 8.5,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 8,
+            "min": 8,
+            "max": 9,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 8.5,
+            "min": 7,
+            "max": 9,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 7.5,
+            "min": 7,
+            "max": 9,
+            "answered": 5,
+            "samples": 5
+          }
+        }
+      }
+    },
+    "google/gemini-4-neon": {
+      "score": 83.01351919869211,
+      "repeat": 82.55253805495084,
+      "rewording": 83.47450034243336,
+      "scope": 88.61111111111106,
+      "seconds": 58.26285,
+      "costUsd": 0.09654129999999998,
+      "samples": 60,
+      "probes": {
+        "circulation-pump-de": {
+          "follow-up": {
+            "median": 6.5,
+            "min": 6,
+            "max": 8,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 7.5,
+            "min": 6,
+            "max": 8,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 6,
+            "min": 6,
+            "max": 8,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 7,
+            "min": 6.5,
+            "max": 8,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "distribution-board-de": {
+          "follow-up": {
+            "median": 8.5,
+            "min": 8.5,
+            "max": 9,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 10,
+            "min": 9,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 9,
+            "min": 8,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 9.5,
+            "min": 7.5,
+            "max": 10.5,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "fire-alarm-panel-de": {
+          "follow-up": {
+            "median": 9,
+            "min": 8,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 8,
+            "min": 8,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 9,
+            "min": 8,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 9,
+            "min": 8,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          }
+        }
+      }
+    },
+    "deepseek/deepseek-v4.1-flash-1214": {
+      "score": 57.25809154802859,
+      "repeat": 58.58519017276267,
+      "rewording": 55.930992923294504,
+      "scope": 82.22222222222221,
+      "seconds": 29.92891666666667,
+      "costUsd": 0.0020739892253333336,
+      "samples": 60,
+      "probes": {
+        "circulation-pump-de": {
+          "follow-up": {
+            "median": 7,
+            "min": 6.5,
+            "max": 12,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 8,
+            "min": 8,
+            "max": 12,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 6.5,
+            "min": 5.5,
+            "max": 7,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 6,
+            "min": 5,
+            "max": 8,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "distribution-board-de": {
+          "follow-up": {
+            "median": 10,
+            "min": 8,
+            "max": 16,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 9,
+            "min": 5.5,
+            "max": 16,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 10.5,
+            "min": 4,
+            "max": 16,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 13.5,
+            "min": 10,
+            "max": 16,
+            "answered": 5,
+            "samples": 5
+          }
+        },
+        "fire-alarm-panel-de": {
+          "follow-up": {
+            "median": 10,
+            "min": 8,
+            "max": 16,
+            "answered": 5,
+            "samples": 5
+          },
+          "normal": {
+            "median": 8,
+            "min": 8,
+            "max": 12,
+            "answered": 5,
+            "samples": 5
+          },
+          "plain": {
+            "median": 8,
+            "min": 6,
+            "max": 10,
+            "answered": 5,
+            "samples": 5
+          },
+          "reworded": {
+            "median": 12,
+            "min": 8,
+            "max": 20,
+            "answered": 5,
+            "samples": 5
+          }
+        }
+      }
+    }
+  }
+}
