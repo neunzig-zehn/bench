@@ -1,1 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none"><rect width="240" height="240" fill="#50F" rx="48"/><path fill="#fff" d="M56.132 70.132q9.438 0 16.896 4.422 7.524 4.422 11.88 12.342 4.356 7.854 4.356 18.216V132.7q0 11.22-4.356 19.404-4.356 8.118-12.276 12.54Q64.712 169 54.02 169q-6.93 0-13.2-2.046-6.204-2.112-11.484-6.93L42.14 147.22a17.2 17.2 0 0 0 5.478 3.696q3.168 1.32 6.402 1.32 5.148 0 8.91-2.376 3.828-2.442 5.874-6.27 2.112-3.894 2.112-8.25v-14.124l3.036 3.3q-4.026 4.158-9.438 6.402-5.412 2.178-11.154 2.178-8.976 0-15.84-4.026-6.798-4.026-10.692-11.022Q23 111.052 23 102.076t4.554-16.17q4.554-7.26 12.078-11.484 7.524-4.29 16.5-4.29m0 17.16q-4.092 0-7.524 1.98a15.36 15.36 0 0 0-5.412 5.346q-1.98 3.366-1.98 7.458t1.98 7.524a15.36 15.36 0 0 0 5.346 5.412q3.366 1.98 7.458 1.98t7.458-1.98q3.432-2.046 5.412-5.412 2.046-3.432 2.046-7.524 0-3.96-1.98-7.326a15.36 15.36 0 0 0-5.346-5.412q-3.366-2.046-7.458-2.046M132.437 169q-10.56 0-18.48-4.422t-12.342-12.342-4.422-18.48v-28.512q0-10.56 4.422-18.48t12.342-12.342T132.437 70t18.48 4.422 12.342 12.342 4.422 18.48v28.512q0 10.56-4.422 18.48t-12.342 12.342-18.48 4.422m0-17.028q4.752 0 8.58-2.244a16.74 16.74 0 0 0 6.072-6.072q2.244-3.828 2.244-8.58v-31.284q0-4.752-2.244-8.58a16.74 16.74 0 0 0-6.072-6.072q-3.828-2.244-8.58-2.244t-8.58 2.244a16.74 16.74 0 0 0-6.072 6.072q-2.244 3.828-2.244 8.58v31.284q0 4.752 2.244 8.58a16.74 16.74 0 0 0 6.072 6.072q3.828 2.244 8.58 2.244m67.166-79.992h17.952l-25.344 95.04h-17.952z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <title>90/10 Favicon</title>
+  <style>
+    .dark-v { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .light-v { display: none; }
+      .dark-v { display: inline; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="fl-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F8FF"/>
+      <stop offset="48%" stop-color="#D4E4FF"/>
+      <stop offset="100%" stop-color="#8CB4FA"/>
+    </linearGradient>
+    <radialGradient id="fl-r1" cx="16%" cy="14%" r="62%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fl-r2" cx="88%" cy="88%" r="68%">
+      <stop offset="0%" stop-color="#5A90F5" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#5A90F5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fd-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A132C"/>
+      <stop offset="48%" stop-color="#153796"/>
+      <stop offset="100%" stop-color="#2B64F0"/>
+    </linearGradient>
+    <radialGradient id="fd-r1" cx="86%" cy="18%" r="66%">
+      <stop offset="0%" stop-color="#5C91FF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#5C91FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fd-r2" cx="14%" cy="88%" r="64%">
+      <stop offset="0%" stop-color="#070C1C" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#070C1C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g class="light-v">
+    <rect width="240" height="240" rx="52" fill="url(#fl-base)"/>
+    <rect width="240" height="240" rx="52" fill="url(#fl-r1)"/>
+    <rect width="240" height="240" rx="52" fill="url(#fl-r2)"/>
+    <rect x="1" y="1" width="238" height="238" rx="51" stroke="#111214" stroke-opacity="0.08" stroke-width="2"/>
+    <path d="M 129.043 42 L 187.043 42 L 110.957 198 L 52.957 198 Z" fill="#111214"/>
+  </g>
+  <g class="dark-v">
+    <rect width="240" height="240" rx="52" fill="url(#fd-base)"/>
+    <rect width="240" height="240" rx="52" fill="url(#fd-r1)"/>
+    <rect width="240" height="240" rx="52" fill="url(#fd-r2)"/>
+    <path d="M 129.043 42 L 187.043 42 L 110.957 198 L 52.957 198 Z" fill="#FFFFFF"/>
+  </g>
+</svg>
