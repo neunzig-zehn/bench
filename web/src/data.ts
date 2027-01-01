@@ -2,8 +2,7 @@ import sample from "./sample-summary.json";
 
 export const TRACKS = ["docs", "plans", "calc", "hours", "cost", "dialog"] as const;
 export type Track = (typeof TRACKS)[number];
-export const LANGS = ["de", "en"] as const;
-export type Lang = (typeof LANGS)[number];
+export type Lang = "de" | "en";
 
 /** Copied from `Cell` and `Summary` in ../../src/report.ts; keep them in sync. */
 export type Cell = {
@@ -36,31 +35,33 @@ export type Meta = {
   models: string[];
 };
 
-const latest = import.meta.glob<{ default: unknown }>("../../results/latest/{summary,meta}.json", { eager: true });
+const latest = import.meta.glob<{ default: unknown }>("../../results/latest/{summary,meta,privacy}.json", { eager: true });
 const summaryFile = latest["../../results/latest/summary.json"]?.default as Summary | undefined;
 
 export const isSample = !summaryFile;
 export const summary: Summary = summaryFile ?? (sample as Summary);
 export const meta = (summaryFile ? latest["../../results/latest/meta.json"]?.default : undefined) as Meta | undefined;
 
+/** Written by `bun privacy`, keyed by OpenRouter model id. */
+type Privacy = { checked: string; models: Record<string, { zdr: boolean; eu: boolean }> };
+export const privacy = (summaryFile ? latest["../../results/latest/privacy.json"]?.default : undefined) as Privacy | undefined;
+
 const EFFORTS = ["none", "minimal", "low", "medium", "high", "xhigh", "max"];
 
-export type Row = { label: string; base: string; effort: string; cell: Cell };
+export type Entry = { id: string; name: string; effort: string; cells: Partial<Record<Track, Cell>>; overall: Cell };
 
-export const rows: Row[] = summary.models.flatMap((label) => {
-  const cell = summary.cells[label]?.overall;
-  if (!cell) return [];
-  const index = label.lastIndexOf(":");
-  const effort = index > 0 ? label.slice(index + 1) : "";
-  return [EFFORTS.includes(effort) ? { label, base: label.slice(0, index), effort, cell } : { label, base: label, effort: "", cell }];
+const entries: Entry[] = summary.models.flatMap((label) => {
+  const { overall, ...cells } = summary.cells[label] ?? {};
+  if (!overall) return [];
+  const [base = label, effort = ""] = EFFORTS.includes(label.split(":").at(-1)!) ? label.split(/:(?=[^:]*$)/) : [label];
+  return [{ id: base, name: base.split("/").at(-1)!, effort, cells, overall }];
 });
 
-const effortRank = (effort: string) => (EFFORTS.includes(effort) ? EFFORTS.indexOf(effort) : EFFORTS.length);
+const shown = (entry: Entry) => Math.round(entry.overall.score * 10);
 
-/** Base models with their reasoning levels from least to most, best base model first. */
-export const families = [...new Set(rows.map((row) => row.base))]
-  .map((base) => ({ base, levels: rows.filter((row) => row.base === base).sort((a, b) => effortRank(a.effort) - effortRank(b.effort)) }))
-  .sort((a, b) => Math.max(...b.levels.map((row) => row.cell.score)) - Math.max(...a.levels.map((row) => row.cell.score)));
+/** Each model at its best reasoning level, the cheaper one when the shown scores tie. Best model first. */
+export const best: Entry[] = [...Map.groupBy(entries, ({ name }) => name).values()]
+  .map((levels) => levels.sort((a, b) => shown(b) - shown(a) || a.overall.costUsd - b.overall.costUsd)[0]!)
+  .sort((a, b) => b.overall.score - a.overall.score);
 
-export const taskCount = Math.max(0, ...rows.map((row) => row.cell.tasks));
-export const samplesPerTask = meta?.samples ?? (rows[0] ? Math.round(rows[0].cell.samples / rows[0].cell.tasks) : 0);
+export const taskCount = Math.max(0, ...entries.map(({ overall }) => overall.tasks));
