@@ -27,6 +27,8 @@
   --color-line-strong: rgb(17 18 20 / 0.2);
   --color-cobalt: #2458e8;
   --color-cobalt-deep: #153796;
+  --color-cobalt-tint: #ebf2ff;
+  --color-cobalt-ink: #1742b8;
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
   --font-display: "Geist Serif Square", Georgia, serif;
@@ -252,6 +254,19 @@ tbody td {
 .overall td:nth-child(2) {
   color: var(--color-cobalt);
 }
+.tag {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: var(--radius-btn-inner);
+  background: var(--color-paper);
+  color: var(--color-muted);
+  font: 500 15px/1.6 var(--font-sans);
+  letter-spacing: 0;
+}
+.tag.yes {
+  background: var(--color-cobalt-tint);
+  color: var(--color-cobalt-ink);
+}
 .totals tr > * {
   padding-block: 10px;
   color: var(--color-muted);
@@ -266,6 +281,9 @@ tbody td {
   max-width: var(--container-prose);
   margin-top: 48px;
   color: var(--color-muted);
+}
+.method + .method {
+  margin-top: 12px;
 }
 .repo-link {
   margin-top: 16px;

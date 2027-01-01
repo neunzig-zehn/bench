@@ -35,22 +35,26 @@ export type Meta = {
   models: string[];
 };
 
-const latest = import.meta.glob<{ default: unknown }>("../../results/latest/{summary,meta}.json", { eager: true });
+const latest = import.meta.glob<{ default: unknown }>("../../results/latest/{summary,meta,privacy}.json", { eager: true });
 const summaryFile = latest["../../results/latest/summary.json"]?.default as Summary | undefined;
 
 export const isSample = !summaryFile;
 export const summary: Summary = summaryFile ?? (sample as Summary);
 export const meta = (summaryFile ? latest["../../results/latest/meta.json"]?.default : undefined) as Meta | undefined;
 
+/** Written by `bun privacy`, keyed by OpenRouter model id. */
+type Privacy = { checked: string; models: Record<string, { zdr: boolean; eu: boolean }> };
+export const privacy = (summaryFile ? latest["../../results/latest/privacy.json"]?.default : undefined) as Privacy | undefined;
+
 const EFFORTS = ["none", "minimal", "low", "medium", "high", "xhigh", "max"];
 
-export type Entry = { name: string; effort: string; cells: Partial<Record<Track, Cell>>; overall: Cell };
+export type Entry = { id: string; name: string; effort: string; cells: Partial<Record<Track, Cell>>; overall: Cell };
 
 const entries: Entry[] = summary.models.flatMap((label) => {
   const { overall, ...cells } = summary.cells[label] ?? {};
   if (!overall) return [];
   const [base = label, effort = ""] = EFFORTS.includes(label.split(":").at(-1)!) ? label.split(/:(?=[^:]*$)/) : [label];
-  return [{ name: base.split("/").at(-1)!, effort, cells, overall }];
+  return [{ id: base, name: base.split("/").at(-1)!, effort, cells, overall }];
 });
 
 const shown = (entry: Entry) => Math.round(entry.overall.score * 10);

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { REPO, copy } from "./copy";
-import { best, isSample, meta, taskCount, TRACKS, type Lang } from "./data";
+import { best, isSample, meta, privacy, taskCount, TRACKS, type Lang } from "./data";
 
 const formats = (locale: string) => {
   const decimals = (digits: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -66,6 +66,19 @@ export function Results({ lang }: { lang: Lang }) {
                   <th scope="row">{t.overall}</th>
                   {best.map(({ name, overall }) => <td key={name}>{f.score(overall.score)}</td>)}
                 </tr>
+                {privacy &&
+                  (["zdr", "eu"] as const).map((key) => (
+                    <tr key={key}>
+                      <th scope="row">
+                        {t.privacy[key].name}
+                        <span className="track-text">{t.privacy[key].text}</span>
+                      </th>
+                      {best.map(({ id, name }) => {
+                        const offered = privacy?.models[id]?.[key];
+                        return <td key={name}>{offered === undefined ? "–" : <span className={offered ? "tag yes" : "tag"}>{offered ? t.yes : t.no}</span>}</td>;
+                      })}
+                    </tr>
+                  ))}
                 {TRACKS.map((track) => (
                   <tr key={track}>
                     <th scope="row">
@@ -91,6 +104,7 @@ export function Results({ lang }: { lang: Lang }) {
           <p className="method">
             {t.method(taskCount)} {meta?.samples === 1 && t.oneSample}
           </p>
+          {privacy && <p className="method">{t.privacyNote(f.date(privacy.checked))}</p>}
           <p className="repo-link"><a href={REPO}>{t.repoLink} →</a></p>
         </section>
       </main>

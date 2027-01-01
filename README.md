@@ -60,8 +60,9 @@ Running again into the same `--out` resumes and skips samples already recorded.
 ## Site
 
 [`web/`](web) is a TanStack Start app on Vercel (project `bench`) at bench.9010.berlin. It reads
-`results/latest/{summary,meta}.json` at build time. To publish a run, copy its `summary.json` and
-`meta.json` to `results/latest/` and merge to `main`; Vercel builds and deploys it.
+`results/latest/{summary,meta,privacy}.json` at build time. To publish a run, copy its `summary.json` and
+`meta.json` to `results/latest/`, run `bun privacy` (which models OpenRouter offers with Zero Data
+Retention and on its EU route) and merge to `main`; Vercel builds and deploys it.
 
 ## Known limits of 0.1
 

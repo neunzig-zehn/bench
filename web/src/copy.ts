@@ -15,6 +15,12 @@ const en = {
   results: "Results",
   scale: "Points from 0 to 100. Each model at its best reasoning level.",
   overall: "Overall",
+  privacy: {
+    zdr: { name: "Zero Data Retention", text: "The provider stores no requests" },
+    eu: { name: "EU routing", text: "Processed only in Europe (EU, UK, Switzerland)" },
+  },
+  yes: "Yes",
+  no: "No",
   tracks: {
     docs: { name: "Docs", text: "Read bills of quantities, offers and data sheets" },
     plans: { name: "Plans", text: "Take quantities off drawings" },
@@ -27,6 +33,7 @@ const en = {
   costUsd: "Cost per task",
   method: (tasks: number) => `${tasks} made-up tasks in German and English. The right answer is known in advance, and no AI does the grading.`,
   oneSample: "Each task ran once, so small gaps mean little.",
+  privacyNote: (date: string) => `Privacy as listed by OpenRouter on ${date}. Both have to be requested; the test itself ran on the standard route.`,
   repoLink: "Tasks and all results on GitHub",
   footer: "90/10 turns GAEB, PDF, and Excel tenders into reviewable draft offers with products, prices, and labor times.",
 };
@@ -45,6 +52,12 @@ const de: Copy = {
   results: "Ergebnisse",
   scale: "Punkte von 0 bis 100. Jedes Modell mit seiner besten Reasoning-Stufe.",
   overall: "Gesamt",
+  privacy: {
+    zdr: { name: "Zero Data Retention", text: "Der Anbieter speichert keine Anfragen" },
+    eu: { name: "EU-Routing", text: "Verarbeitung nur in Europa (EU, UK, Schweiz)" },
+  },
+  yes: "Ja",
+  no: "Nein",
   tracks: {
     docs: { name: "Dokumente", text: "LV, Angebote und Datenblätter auslesen" },
     plans: { name: "Pläne", text: "Mengen aus Zeichnungen ermitteln" },
@@ -57,6 +70,7 @@ const de: Copy = {
   costUsd: "Kosten je Aufgabe",
   method: (tasks) => `${tasks} erfundene Aufgaben auf Deutsch und Englisch. Die richtige Antwort steht vorher fest, bewertet wird ohne KI.`,
   oneSample: "Jede Aufgabe lief einmal, kleine Abstände sagen also wenig.",
+  privacyNote: (date) => `Datenschutz laut OpenRouter, Stand ${date}. Beides muss man gezielt anfordern, der Test selbst lief über die normale Route.`,
   repoLink: "Aufgaben und alle Ergebnisse auf GitHub",
   footer: "90/10 analysiert Ausschreibungen, kalkuliert Positionen und bereitet Angebote vor.",
 };

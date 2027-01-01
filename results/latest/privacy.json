@@ -1,0 +1,13 @@
+{
+  "checked": "2027-01-01",
+  "models": {
+    "openai/gpt-6.1-terra": {
+      "zdr": true,
+      "eu": true
+    },
+    "google/gemini-4-hydrogen": {
+      "zdr": true,
+      "eu": true
+    }
+  }
+}
