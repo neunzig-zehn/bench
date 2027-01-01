@@ -71,7 +71,7 @@ function Leaderboard({ t, f }: { t: Copy; f: Format }) {
       <table className="leaderboard">
         <thead>
           <tr>
-            <th className="num">{t.col.rank}</th>
+            <th>{t.col.rank}</th>
             <th>{t.col.model}</th>
             <th className="col-effort">{t.col.effort}</th>
             {header("score")}
@@ -84,7 +84,7 @@ function Leaderboard({ t, f }: { t: Copy; f: Format }) {
         <tbody>
           {sorted.map((row) => (
             <tr key={row.label}>
-              <td className="num muted">{ranks.get(row.label)}</td>
+              <td className="rank">{ranks.get(row.label)}</td>
               <td><ModelName base={row.base} effort={row.effort} /></td>
               <td className="col-effort"><Effort effort={row.effort} /></td>
               <td className="num"><ScoreBar score={row.cell.score} f={f} /></td>
@@ -120,6 +120,8 @@ function TradeOff({ levels, t, f, width, className }: { levels: Row[]; t: Copy; 
     pad.left + ((Math.log(Math.max(cost, costDomain[0])) - Math.log(costDomain[0])) / (Math.log(costDomain[1]) - Math.log(costDomain[0]))) * (width - pad.left - pad.right);
   const y = (score: number) => pad.top + (1 - score / 100) * (height - pad.top - pad.bottom);
   const points = levels.map((row) => [x(row.cell.costUsd), y(row.cell.score)] as const);
+  const crowded = points.map(([px], index) => index > 0 && px - points[index - 1]![0] < 56);
+  const below = crowded.reduce<boolean[]>((sides, tight, index) => [...sides, tight && !sides[index - 1]], []);
   return (
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${t.col.score} / ${t.costAxis}`} className={`chart ${className}`}>
       {[0, 25, 50, 75, 100].map((score) => (
@@ -136,7 +138,7 @@ function TradeOff({ levels, t, f, width, className }: { levels: Row[]; t: Copy; 
       {levels.map((row, index) => (
         <g key={row.label}>
           <circle cx={points[index]![0]} cy={points[index]![1]} r={4.5} className="dot" />
-          <text x={points[index]![0]} y={points[index]![1] - 10} className="dot-label" textAnchor="middle">{row.effort || "–"}</text>
+          <text x={points[index]![0]} y={points[index]![1] + (below[index] ? 20 : -10)} className="dot-label" textAnchor="middle">{row.effort || "–"}</text>
         </g>
       ))}
     </svg>
@@ -261,6 +263,8 @@ function Languages({ t, f }: { t: Copy; f: Format }) {
   );
 }
 
+const SlashBand = () => <div className="slash-band" aria-hidden="true" />;
+
 const Section = ({ id, title, intro, children }: { id: string; title: string; intro?: string; children: React.ReactNode }) => (
   <section id={id} className="section">
     <div className="container">
@@ -285,7 +289,7 @@ export function Results({ lang }: { lang: Lang }) {
       <header className="header">
         <div className="container header-row">
           <a href="https://9010.berlin" className="wordmark" aria-label="90/10">
-            <img src="/wordmark-violet.svg" alt="90/10" width={91} height={28} />
+            <img src="/wordmark-black.svg" alt="90/10" width={79} height={24} />
           </a>
           <nav className="header-nav">
             <a href={REPO}>{t.repo}</a>
@@ -298,7 +302,6 @@ export function Results({ lang }: { lang: Lang }) {
       <main>
         <section className="hero">
           <div className="container">
-            <p className="kicker">{t.kicker}</p>
             <h1>{t.title}</h1>
             <p className="lead">{t.lead}</p>
             <div className="split" aria-hidden="true">
@@ -321,6 +324,7 @@ export function Results({ lang }: { lang: Lang }) {
             </nav>
           </div>
         </section>
+        <SlashBand />
         <Section id="leaderboard" title={t.nav.leaderboard} intro={t.leaderboardIntro}>
           <Leaderboard t={t} f={f} />
         </Section>
@@ -333,6 +337,7 @@ export function Results({ lang }: { lang: Lang }) {
         <Section id="langs" title={t.nav.langs} intro={t.langsIntro}>
           <Languages t={t} f={f} />
         </Section>
+        <SlashBand />
         <Section id="method" title={t.nav.method}>
           <div className="method">
             <ul>
@@ -355,6 +360,9 @@ export function Results({ lang }: { lang: Lang }) {
       <footer className="footer">
         <div className="container footer-row">
           <div>
+            <a href="https://9010.berlin" className="wordmark" aria-label="90/10">
+              <img src="/wordmark-white.svg" alt="90/10" width={79} height={24} />
+            </a>
             <p>{t.madeBy} <a href="https://9010.berlin">90/10</a>.</p>
             <p className="muted">{t.footer}</p>
           </div>
