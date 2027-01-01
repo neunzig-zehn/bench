@@ -3,6 +3,7 @@
  * 0–100), the average time per task, and the average cost per task. A track's numbers are the
  * mean over its tasks of each task's mean over samples, so every task weighs the same.
  */
+import { formatConsistency, summarizeConsistency, type Consistency } from "./consistency";
 import { mean } from "./score";
 import { LANGS, TRACKS, type Lang, type SampleRecord, type Track } from "./types";
 
@@ -25,7 +26,11 @@ export type Summary = {
   tasks: Record<string, Record<string, Cell & { track: Track; lang: Lang }>>;
   /** model → language → the overall cell over that language's tasks. */
   langs: Record<string, Partial<Record<Lang, Cell>>>;
+  /** model → how alike its answers to the same question are, when the Consistency probes ran. */
+  consistency?: Record<string, Consistency>;
 };
+
+type ScoredRecord = SampleRecord & { track: Track };
 
 const labelOf = (record: SampleRecord) => (record.effort ? `${record.model}:${record.effort}` : record.model);
 
@@ -59,8 +64,17 @@ const meanCell = (cells: readonly Cell[]): Cell => ({
 export const summarize = (records: readonly SampleRecord[]): Summary => {
   const models = [...new Set(records.map(labelOf))];
   const summary: Summary = { models, cells: {}, tasks: {}, langs: {} };
+  const scored = records.filter((record): record is ScoredRecord => record.track !== "consistency");
+  const probes = records.filter((record) => record.track === "consistency");
+  if (probes.length)
+    summary.consistency = Object.fromEntries(
+      models.flatMap((model) => {
+        const own = probes.filter((record) => labelOf(record) === model);
+        return own.length ? [[model, summarizeConsistency(own)]] : [];
+      }),
+    );
   for (const model of models) {
-    const own = records.filter((record) => labelOf(record) === model);
+    const own = scored.filter((record) => labelOf(record) === model);
     const taskCells: Record<string, Cell & { track: Track; lang: Lang }> = {};
     for (const task of [...new Set(own.map((record) => record.task))].sort()) {
       const samples = own.filter((record) => record.task === task);
@@ -98,6 +112,7 @@ const table = (header: string[], rows: string[][]) =>
 
 export const formatMarkdown = (summary: Summary, title = "The Last 10 results") => {
   const lines = [`# ${title}`, ""];
+  if (!summary.models.some((model) => summary.cells[model]?.overall)) return [...lines, ...formatConsistency(summary.consistency ?? {})].join("\n");
   lines.push(
     "Score is intelligence from 0 to 100 (the mean of the tracks' scores). Time and cost are the average per task, one full multi-step run, including every retry the provider billed.",
     "",
@@ -159,6 +174,7 @@ export const formatMarkdown = (summary: Summary, title = "The Last 10 results") 
       "",
     );
   }
+  if (summary.consistency) lines.push(...formatConsistency(summary.consistency));
   for (const track of TRACKS) {
     const ran = summary.models.filter((model) => summary.cells[model]?.[track]);
     if (!ran.length) continue;

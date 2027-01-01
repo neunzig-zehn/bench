@@ -2,6 +2,9 @@
 export const TRACKS = ["docs", "plans", "calc", "hours", "cost", "dialog"] as const;
 export type Track = (typeof TRACKS)[number];
 
+/** A track, or the Consistency probes, which are reported beside the score and never count in it. */
+export type Suite = Track | "consistency";
+
 /** Every task runs in German and in English: the same data, prompts, and grading in each. */
 export const LANGS = ["de", "en"] as const;
 export type Lang = (typeof LANGS)[number];
@@ -47,13 +50,17 @@ export type Grade = {
 export type Task<State = any, Answer = any> = {
   /** Unique, kebab-case, ending in the language: `cost-supplier-offer-unit-prices-de`. */
   id: string;
-  track: Track;
+  track: Suite;
   lang: Lang;
   title: string;
   /** What the task measures and the traps it sets, for the README and reviewers. */
   description: string;
   system: string;
   prompt: Content;
+  /** User messages sent one after each `submit`; the answer to the last one is graded. */
+  followUps?: string[];
+  /** For a Consistency probe: the question it asks and the wording it asks it in. */
+  probe?: { id: string; wording: string };
   init: () => State;
   tools: Tool<State>[];
   answer: { description: string; schema: JsonSchema };
@@ -94,9 +101,10 @@ export type Call = {
 export type SampleRecord = {
   model: string;
   effort?: string;
-  track: Track;
+  track: Suite;
   lang: Lang;
   task: string;
+  probe?: { id: string; wording: string };
   sample: number;
   score: number;
   checks: Record<string, number>;

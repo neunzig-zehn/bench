@@ -3,6 +3,7 @@
  *   bun bench --models google/gemini-4-hydrogen:medium,openai/gpt-6.1-terra:medium
  *   bun bench --models openai/gpt-6.1-terra --tracks docs,cost --samples 3 --concurrency 8
  *   bun bench --models openai/gpt-6.1-terra --lang de
+ *   bun bench --models openai/gpt-6.1-terra --tracks consistency --samples 5
  *   bun bench --list
  *   bun report results/<run>
  *
@@ -15,9 +16,9 @@ import { parseArgs } from "node:util";
 
 import { runSample } from "./agent";
 import { modelLabel, parseModel } from "./openrouter";
-import { ALL_TASKS } from "./registry";
+import { ALL_TASKS, CONSISTENCY_TASKS } from "./registry";
 import { formatMarkdown, summarize } from "./report";
-import { LANGS, TRACKS, type Lang, type SampleRecord, type Track } from "./types";
+import { LANGS, TRACKS, type Lang, type SampleRecord, type Suite } from "./types";
 
 const argv = Bun.argv.slice(2);
 if (argv[0] === "report") {
@@ -50,12 +51,13 @@ const { values } = parseArgs({
 });
 
 const split = (text?: string) => (text ?? "").split(",").map((part) => part.trim()).filter(Boolean);
-const tracks = split(values.tracks) as Track[];
-for (const track of tracks) if (!TRACKS.includes(track)) throw new Error(`Unknown track ${track}; tracks: ${TRACKS.join(", ")}`);
+const SUITES: readonly Suite[] = [...TRACKS, "consistency"];
+const tracks = split(values.tracks) as Suite[];
+for (const track of tracks) if (!SUITES.includes(track)) throw new Error(`Unknown track ${track}; tracks: ${SUITES.join(", ")}`);
 const wanted = split(values.tasks);
 const langs = split(values.lang) as Lang[];
 for (const lang of langs) if (!LANGS.includes(lang)) throw new Error(`Unknown language ${lang}; languages: ${LANGS.join(", ")}`);
-const tasks = ALL_TASKS.filter(
+const tasks = [...ALL_TASKS, ...(tracks.includes("consistency") ? CONSISTENCY_TASKS : [])].filter(
   (task) =>
     (!tracks.length || tracks.includes(task.track)) &&
     (!langs.length || langs.includes(task.lang)) &&
@@ -63,7 +65,7 @@ const tasks = ALL_TASKS.filter(
 );
 
 if (values.list) {
-  for (const task of ALL_TASKS) console.log(`${task.track.padEnd(7)} ${task.lang} ${task.id.padEnd(44)} ${task.title}`);
+  for (const task of [...ALL_TASKS, ...CONSISTENCY_TASKS]) console.log(`${task.track.padEnd(11)} ${task.lang} ${task.id.padEnd(44)} ${task.title}`);
   process.exit(0);
 }
 const models = split(values.models).map((model) => parseModel(model, values.effort));
@@ -71,6 +73,7 @@ if (!models.length) throw new Error("Pass --models, e.g. --models google/gemini-
 if (!tasks.length) throw new Error("No task matches --tracks/--tasks.");
 const samples = Number(values.samples);
 const concurrency = Number(values.concurrency);
+if (tracks.includes("consistency") && samples < 2) throw new Error("Consistency compares repeated answers: pass --samples 2 or more (5 recommended).");
 
 const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/gu, "-");
 const dir = values.out ?? `results/${stamp}`;
@@ -117,7 +120,7 @@ const { version } = (await Bun.file(new URL("../package.json", import.meta.url))
 const meta = {
   date: new Date().toISOString().slice(0, 10),
   version: version.replace(/\.0$/u, ""),
-  samples: Math.max(...records.map((record) => record.sample)),
+  samples: Math.max(0, ...records.filter((record) => record.track !== "consistency").map((record) => record.sample)),
   models: summary.models,
 };
 await Bun.write(`${dir}/summary.json`, `${JSON.stringify(summary, null, 2)}\n`);

@@ -19,6 +19,9 @@ Version 0.1.
 
 Each track's README lists its tasks, their traps, and how they are graded.
 
+Beside the score, [Consistency](consistency) measures how alike a model's answers to the same question
+are when it is asked again or in other words. It runs only when asked for and never counts in the score.
+
 ## How it works
 
 - **Multi-step.** Every task starts from a short brief. The model reaches the data only through
@@ -45,6 +48,7 @@ bun test                                  # graders and references, no model cal
 bun bench --list                          # every task
 bun bench --models openai/gpt-6.1-terra:low,openai/gpt-6.1-terra:high --samples 1
 bun bench --models google/gemini-4-hydrogen:medium --tracks plans,dialog --lang de
+bun bench --models google/gemini-4-neon --tracks consistency --samples 5
 bun report results/<run>                  # rebuild summary.md / summary.json from records
 ```
 
